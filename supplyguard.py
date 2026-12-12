@@ -8,6 +8,7 @@ import uuid
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.types import Command
 from enterprise import seed
+from contracts import validated_reply, validated_review
 from workflow import build_graph
 
 DEMO = "Supplier S004 reports a 7-day delay for 2,000 units of product BEARING. Investigate the impact."
@@ -44,8 +45,15 @@ def snapshot(graph, run_id):
 
 
 def resume(graph, run_id, decision):
-    if not snapshot(graph,run_id)["pending"]:
+    pending = snapshot(graph,run_id)["pending"]
+    if not pending:
         raise ValueError("This run has no pending human decision")
+    # Validate before LangGraph journals the resume value for replay.
+    prompt = pending[0]
+    if prompt["kind"] == "review":
+        validated_review(prompt["options"],decision)
+    else:
+        validated_reply(prompt["candidates"],decision)
     graph.invoke(Command(resume=decision),config(run_id))
     return snapshot(graph,run_id)
 

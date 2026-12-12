@@ -1,0 +1,54 @@
+{
+  "evaluation": {
+    "case": "quantity-in-pieces",
+    "split": "held-out",
+    "mode": "rules",
+    "passed": false,
+    "status": "escalated",
+    "expected_status": "simulated",
+    "selected": null,
+    "expected_option": "buy-ALT-A-500",
+    "seconds": 0.0,
+    "model_calls": 0,
+    "tokens": 0
+  },
+  "review_source": "scripted test operator",
+  "run": {
+    "state": {
+      "run_id": "f8da204c-63a6-42e0-b454-ab3159c04399",
+      "report": "Notice from S004: 2,000 pieces of product BEARING are seven days late. Investigate.",
+      "mode": "rules",
+      "route": "end",
+      "status": "escalated",
+      "trace": [
+        {
+          "agent": "risk",
+          "mode": "rules",
+          "input": {
+            "report": "Notice from S004: 2,000 pieces of product BEARING are seven days late. Investigate."
+          },
+          "tool_calls": [
+            {
+              "function": {
+                "name": "lookup_reported_order",
+                "arguments": {
+                  "supplier_id": "S004",
+                  "product_id": "BEARING"
+                }
+              }
+            }
+          ],
+          "validation_error": "Reported quantity must agree with the explicit quantity evidence"
+        },
+        {
+          "from": "risk",
+          "to": "human",
+          "error": "ValueError",
+          "detail": "Reported quantity must agree with the explicit quantity evidence"
+        }
+      ],
+      "question": "Reported quantity must agree with the explicit quantity evidence"
+    },
+    "pending": []
+  }
+}

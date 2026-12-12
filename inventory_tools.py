@@ -16,6 +16,10 @@ def simulate_inventory(
     Returns:
         list[dict[str, int]]: A list of dictionaries representing the inventory state for each day.
     """
+    if opening_stock < 0 or any(q < 0 for q in daily_demand):
+        raise ValueError("Opening stock and forecast demand must be nonnegative")
+    if any(day < 1 or qty < 0 for day, qty in arrivals_by_day.items()):
+        raise ValueError("Arrivals require a positive day and nonnegative quantity")
     inventory_state = []
     current_stock = opening_stock
 
@@ -68,6 +72,8 @@ def assess_delay_impact(
         dict[str, int]: Baseline and delayed unmet units, plus the additional
             unmet units and loss in INR attributable to the delay.
     """
+    if revised_day < original_day or shipment_qty < 0 or loss_per_unmet_unit_inr < 0:
+        raise ValueError("Invalid delay dates, shipment quantity, or unit loss")
     # Simulate inventory with the original shipment day
     arrivals_original = dict(other_arrivals or {})
     arrivals_original[original_day] = arrivals_original.get(original_day, 0) + shipment_qty

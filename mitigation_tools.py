@@ -23,6 +23,8 @@ def score_option(
         dict[str, int]: Unmet units across all days, shortage loss in INR,
             the option's incremental cost in INR, and their combined cost in INR.
     """
+    if incremental_cost_inr < 0 or loss_per_unmet_unit_inr < 0:
+        raise ValueError("Option costs must be nonnegative")
     # Simulate inventory with the given arrivals
     inventory_state = simulate_inventory(opening_stock, daily_demand, arrivals_by_day)
 

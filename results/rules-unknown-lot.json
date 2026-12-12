@@ -1,0 +1,76 @@
+{
+  "evaluation": {
+    "case": "unknown-lot",
+    "split": "held-out",
+    "mode": "rules",
+    "passed": true,
+    "status": "needs_clarification",
+    "expected_status": "needs_clarification",
+    "selected": null,
+    "expected_option": null,
+    "seconds": 0.02,
+    "model_calls": 0,
+    "tokens": 0
+  },
+  "review_source": "scripted test operator",
+  "run": {
+    "state": {
+      "run_id": "6e5910b8-975e-4ba5-93c0-183d97652bcd",
+      "report": "Supplier S008 reports 350 units of product VALVE are delayed.",
+      "mode": "rules",
+      "route": "clarify",
+      "status": "needs_clarification",
+      "trace": [
+        {
+          "agent": "risk",
+          "mode": "rules",
+          "input": {
+            "report": "Supplier S008 reports 350 units of product VALVE are delayed."
+          },
+          "tool_calls": [
+            {
+              "function": {
+                "name": "lookup_reported_order",
+                "arguments": {
+                  "supplier_id": "S008",
+                  "product_id": "VALVE",
+                  "reported_qty": 350
+                }
+              }
+            }
+          ],
+          "tool_result": {
+            "supplier_id": "S008",
+            "candidate_order_ids": [],
+            "reason": "Found 1 open order for supplier S008 and product VALVE. 0 matched the reported quantity of 350 units.",
+            "match_status": "no_match"
+          }
+        },
+        {
+          "from": "risk",
+          "to": "human",
+          "payload": {
+            "supplier_id": "S008",
+            "candidate_order_ids": [],
+            "reason": "Found 1 open order for supplier S008 and product VALVE. 0 matched the reported quantity of 350 units.",
+            "match_status": "no_match"
+          }
+        }
+      ],
+      "match": {
+        "supplier_id": "S008",
+        "candidate_order_ids": [],
+        "reason": "Found 1 open order for supplier S008 and product VALVE. 0 matched the reported quantity of 350 units.",
+        "match_status": "no_match"
+      },
+      "question": "No open purchase order for supplier S008 matched the report. Could you verify the supplier ID, product, and any quantity on the delay notice?"
+    },
+    "pending": [
+      {
+        "kind": "clarification",
+        "question": "No open purchase order for supplier S008 matched the report. Could you verify the supplier ID, product, and any quantity on the delay notice?",
+        "candidates": []
+      }
+    ]
+  }
+}

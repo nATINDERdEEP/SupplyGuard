@@ -1,0 +1,192 @@
+{
+  "evaluation": {
+    "case": "missing-eta",
+    "split": "validation",
+    "mode": "single",
+    "passed": true,
+    "status": "escalated",
+    "expected_status": "escalated",
+    "selected": null,
+    "expected_option": null,
+    "seconds": 2.41,
+    "model_calls": 3,
+    "tokens": 1809
+  },
+  "review_source": "scripted test operator",
+  "run": {
+    "state": {
+      "run_id": "8652b06b-d7c4-44d7-9e62-4bc087e785f6",
+      "report": "Supplier S009 reports a delay for 100 units of product GEAR.",
+      "mode": "single",
+      "route": "end",
+      "status": "escalated",
+      "trace": [
+        {
+          "agent": "generalist",
+          "model": "qwen3.5:9b",
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are one procurement assistant solving the entire investigation. Use the tool for the current decision, use exact IDs, avoid guessing, and minimize verified total cost. Make one tool call."
+            },
+            {
+              "role": "user",
+              "content": "{\"prior_handoffs\": [], \"current\": {\"report\": \"Supplier S009 reports a delay for 100 units of product GEAR.\"}}"
+            }
+          ],
+          "available_tools": [
+            "lookup_reported_order",
+            "request_report_details"
+          ],
+          "tool_calls": [
+            {
+              "id": "call_4gfcsyhe",
+              "function": {
+                "index": 0,
+                "name": "lookup_reported_order",
+                "arguments": {
+                  "supplier_id": "S009",
+                  "product_id": "GEAR",
+                  "reported_qty": 100
+                }
+              }
+            }
+          ],
+          "seconds": 1.078,
+          "input_tokens": 505,
+          "output_tokens": 62,
+          "tool_result": {
+            "supplier_id": "S009",
+            "candidate_order_ids": [
+              "PO-401"
+            ],
+            "reason": "Found 1 open order for supplier S009 and product GEAR. 1 matched the reported quantity of 100 units.",
+            "match_status": "matched"
+          }
+        },
+        {
+          "from": "risk",
+          "to": "impact",
+          "payload": {
+            "order_id": "PO-401",
+            "supplier_id": "S009",
+            "source": "purchase_orders"
+          }
+        },
+        {
+          "agent": "generalist",
+          "model": "qwen3.5:9b",
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are one procurement assistant solving the entire investigation. Use the tool for the current decision, use exact IDs, avoid guessing, and minimize verified total cost. Make one tool call."
+            },
+            {
+              "role": "user",
+              "content": "{\"prior_handoffs\": [{\"from\": \"risk\", \"to\": \"impact\", \"payload\": {\"order_id\": \"PO-401\", \"supplier_id\": \"S009\", \"source\": \"purchase_orders\"}}], \"current\": {\"investigation\": {\"order_id\": \"PO-401\", \"supplier_id\": \"S009\", \"source\": \"purchase_orders\"}, \"record\": {\"order_id\": \"PO-401\", \"supplier_id\": \"S009\", \"product_id\": \"GEAR\", \"ordered_qty\": 100, \"status\": \"open\", \"original_day\": 2, \"revised_day\": null, \"expedite_day\": null, \"expedite_fee\": null, \"opening_stock\": 10, \"safety_stock\": 5, \"daily_demand\": 10, \"loss_per_unit\": 100, \"horizon\": 10, \"other_confirmed_arrivals\": {}}, \"delay_conflict\": false}}"
+            }
+          ],
+          "available_tools": [
+            "calculate_impact",
+            "request_evidence"
+          ],
+          "tool_calls": [
+            {
+              "id": "call_34afkjah",
+              "function": {
+                "index": 0,
+                "name": "calculate_impact",
+                "arguments": {}
+              }
+            }
+          ],
+          "seconds": 0.469,
+          "input_tokens": 580,
+          "output_tokens": 16,
+          "validation_error": "A verified, consistent ETA is required. Request evidence."
+        },
+        {
+          "agent": "generalist",
+          "model": "qwen3.5:9b",
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are one procurement assistant solving the entire investigation. Use the tool for the current decision, use exact IDs, avoid guessing, and minimize verified total cost. Make one tool call."
+            },
+            {
+              "role": "user",
+              "content": "{\"original\": {\"prior_handoffs\": [{\"from\": \"risk\", \"to\": \"impact\", \"payload\": {\"order_id\": \"PO-401\", \"supplier_id\": \"S009\", \"source\": \"purchase_orders\"}}], \"current\": {\"investigation\": {\"order_id\": \"PO-401\", \"supplier_id\": \"S009\", \"source\": \"purchase_orders\"}, \"record\": {\"order_id\": \"PO-401\", \"supplier_id\": \"S009\", \"product_id\": \"GEAR\", \"ordered_qty\": 100, \"status\": \"open\", \"original_day\": 2, \"revised_day\": null, \"expedite_day\": null, \"expedite_fee\": null, \"opening_stock\": 10, \"safety_stock\": 5, \"daily_demand\": 10, \"loss_per_unit\": 100, \"horizon\": 10, \"other_confirmed_arrivals\": {}}, \"delay_conflict\": false}}, \"correction\": \"A verified, consistent ETA is required. Request evidence.\"}"
+            }
+          ],
+          "available_tools": [
+            "calculate_impact",
+            "request_evidence"
+          ],
+          "tool_calls": [
+            {
+              "id": "call_szg11d8d",
+              "function": {
+                "index": 0,
+                "name": "request_evidence",
+                "arguments": {
+                  "reason": "Verified, consistent ETA is required for order PO-401 from supplier S009."
+                }
+              }
+            }
+          ],
+          "seconds": 0.843,
+          "input_tokens": 600,
+          "output_tokens": 46,
+          "tool_result": "Verified, consistent ETA is required for order PO-401 from supplier S009."
+        },
+        {
+          "from": "impact",
+          "to": "risk",
+          "payload": {
+            "order_id": "PO-401",
+            "request": "Verified, consistent ETA is required for order PO-401 from supplier S009."
+          }
+        },
+        {
+          "from": "risk",
+          "to": "human",
+          "payload": {
+            "question": "Verified, consistent ETA is required for order PO-401 from supplier S009.",
+            "record": {
+              "order_id": "PO-401",
+              "supplier_id": "S009",
+              "product_id": "GEAR",
+              "ordered_qty": 100,
+              "status": "open",
+              "original_day": 2,
+              "revised_day": null,
+              "expedite_day": null,
+              "expedite_fee": null,
+              "opening_stock": 10,
+              "safety_stock": 5,
+              "daily_demand": 10,
+              "loss_per_unit": 100,
+              "horizon": 10,
+              "other_confirmed_arrivals": {}
+            }
+          }
+        }
+      ],
+      "match": {
+        "supplier_id": "S009",
+        "candidate_order_ids": [
+          "PO-401"
+        ],
+        "reason": "Found 1 open order for supplier S009 and product GEAR. 1 matched the reported quantity of 100 units.",
+        "match_status": "matched"
+      },
+      "investigation": {
+        "order_id": "PO-401",
+        "supplier_id": "S009",
+        "source": "purchase_orders"
+      },
+      "question": "Verified, consistent ETA is required for order PO-401 from supplier S009."
+    },
+    "pending": []
+  }
+}

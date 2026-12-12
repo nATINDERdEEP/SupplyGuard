@@ -1,0 +1,150 @@
+{
+  "evaluation": {
+    "case": "eta-disagreement",
+    "split": "held-out",
+    "mode": "rules",
+    "passed": true,
+    "status": "escalated",
+    "expected_status": "escalated",
+    "selected": null,
+    "expected_option": null,
+    "seconds": 0.02,
+    "model_calls": 0,
+    "tokens": 0
+  },
+  "review_source": "scripted test operator",
+  "run": {
+    "state": {
+      "run_id": "3181d253-b25d-4480-b71b-43f23ef11fca",
+      "report": "Supplier S007 reports a two-day delay for 100 units of product SEAL.",
+      "mode": "rules",
+      "route": "end",
+      "status": "escalated",
+      "trace": [
+        {
+          "agent": "risk",
+          "mode": "rules",
+          "input": {
+            "report": "Supplier S007 reports a two-day delay for 100 units of product SEAL."
+          },
+          "tool_calls": [
+            {
+              "function": {
+                "name": "lookup_reported_order",
+                "arguments": {
+                  "supplier_id": "S007",
+                  "product_id": "SEAL",
+                  "reported_qty": 100
+                }
+              }
+            }
+          ],
+          "tool_result": {
+            "supplier_id": "S007",
+            "candidate_order_ids": [
+              "PO-201"
+            ],
+            "reason": "Found 1 open order for supplier S007 and product SEAL. 1 matched the reported quantity of 100 units.",
+            "match_status": "matched"
+          }
+        },
+        {
+          "from": "risk",
+          "to": "impact",
+          "payload": {
+            "order_id": "PO-201",
+            "supplier_id": "S007",
+            "source": "purchase_orders"
+          }
+        },
+        {
+          "agent": "impact",
+          "mode": "rules",
+          "input": {
+            "investigation": {
+              "order_id": "PO-201",
+              "supplier_id": "S007",
+              "source": "purchase_orders"
+            },
+            "record": {
+              "order_id": "PO-201",
+              "supplier_id": "S007",
+              "product_id": "SEAL",
+              "ordered_qty": 100,
+              "status": "open",
+              "original_day": 3,
+              "revised_day": 8,
+              "expedite_day": 4,
+              "expedite_fee": 350,
+              "opening_stock": 90,
+              "safety_stock": 15,
+              "daily_demand": 10,
+              "loss_per_unit": 80,
+              "horizon": 10,
+              "other_confirmed_arrivals": {}
+            },
+            "delay_conflict": true
+          },
+          "tool_calls": [
+            {
+              "function": {
+                "name": "request_evidence",
+                "arguments": {
+                  "reason": "Missing or conflicting ETA"
+                }
+              }
+            }
+          ],
+          "tool_result": "Missing or conflicting ETA"
+        },
+        {
+          "from": "impact",
+          "to": "risk",
+          "payload": {
+            "order_id": "PO-201",
+            "request": "Missing or conflicting ETA"
+          }
+        },
+        {
+          "from": "risk",
+          "to": "human",
+          "payload": {
+            "question": "Missing or conflicting ETA",
+            "record": {
+              "order_id": "PO-201",
+              "supplier_id": "S007",
+              "product_id": "SEAL",
+              "ordered_qty": 100,
+              "status": "open",
+              "original_day": 3,
+              "revised_day": 8,
+              "expedite_day": 4,
+              "expedite_fee": 350,
+              "opening_stock": 90,
+              "safety_stock": 15,
+              "daily_demand": 10,
+              "loss_per_unit": 80,
+              "horizon": 10,
+              "other_confirmed_arrivals": {}
+            }
+          }
+        }
+      ],
+      "match": {
+        "supplier_id": "S007",
+        "candidate_order_ids": [
+          "PO-201"
+        ],
+        "reason": "Found 1 open order for supplier S007 and product SEAL. 1 matched the reported quantity of 100 units.",
+        "match_status": "matched"
+      },
+      "investigation": {
+        "order_id": "PO-201",
+        "supplier_id": "S007",
+        "source": "purchase_orders"
+      },
+      "question": "Missing or conflicting ETA"
+    },
+    "pending": []
+  }
+}

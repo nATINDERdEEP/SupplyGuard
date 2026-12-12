@@ -6,7 +6,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 
 from agent_tools import build_order_lookup_tool, request_report_details
-from contracts import Clarification, Investigation, Review
+from contracts import Investigation, validated_reply, validated_review
 from enterprise import alternatives, facts
 from risk_agent import clarification_for_match
 from roles import (IMPACT, PLAN, RISK, assess_tool, check_lookup_evidence, decide,
@@ -80,14 +80,10 @@ def build_graph(db, saver):
             return event(state,"risk","human","Clarification limit reached",status="escalated",route="end")
         response = interrupt({"kind":"clarification","question":state["question"],
                               "candidates":state.get("match",{}).get("candidate_order_ids",[])})
-        answer = Clarification.model_validate(response).answer.strip()
-        updates = {"clarifications":state.get("clarifications",0)+1}
-        if not answer:
-            raise ValueError("A clarification answer is required")
         match = state.get("match",{})
+        answer = validated_reply(match.get("candidate_order_ids",[]), response)
+        updates = {"clarifications":state.get("clarifications",0)+1}
         if match.get("match_status") == "ambiguous":
-            if answer not in match["candidate_order_ids"]:
-                raise ValueError("Select one of the displayed purchase orders")
             msg = Investigation(order_id=answer,supplier_id=match["supplier_id"]).model_dump()
             return event(state,"human","impact",{"selected":answer,"handoff":msg},investigation=msg,
                          route="impact",status="working",**updates)
@@ -138,14 +134,10 @@ def build_graph(db, saver):
 
     def review(state):
         response = interrupt({"kind":"review","recommendation":state["plan"],"options":state["options"]})
-        decision = Review.model_validate(response)
+        decision = validated_review(state["options"],response)
         chosen = state["plan"]["option_id"]
         if decision.action == "override":
-            if decision.option_id not in [o["option_id"] for o in state["options"]]:
-                raise ValueError("Override must identify a displayed feasible option")
             chosen = decision.option_id
-        elif decision.option_id is not None:
-            raise ValueError("Only an override accepts an option ID")
         if decision.action == "reconsider":
             if state.get("replans",0) >= 1:
                 return event(state,"human","planner",response,route="end",status="escalated")

@@ -1,0 +1,150 @@
+{
+  "evaluation": {
+    "case": "missing-eta",
+    "split": "validation",
+    "mode": "rules",
+    "passed": true,
+    "status": "escalated",
+    "expected_status": "escalated",
+    "selected": null,
+    "expected_option": null,
+    "seconds": 0.0,
+    "model_calls": 0,
+    "tokens": 0
+  },
+  "review_source": "scripted test operator",
+  "run": {
+    "state": {
+      "run_id": "a1aec1c6-23e7-4b50-8c5a-bef59f223979",
+      "report": "Supplier S009 reports a delay for 100 units of product GEAR.",
+      "mode": "rules",
+      "route": "end",
+      "status": "escalated",
+      "trace": [
+        {
+          "agent": "risk",
+          "mode": "rules",
+          "input": {
+            "report": "Supplier S009 reports a delay for 100 units of product GEAR."
+          },
+          "tool_calls": [
+            {
+              "function": {
+                "name": "lookup_reported_order",
+                "arguments": {
+                  "supplier_id": "S009",
+                  "product_id": "GEAR",
+                  "reported_qty": 100
+                }
+              }
+            }
+          ],
+          "tool_result": {
+            "supplier_id": "S009",
+            "candidate_order_ids": [
+              "PO-401"
+            ],
+            "reason": "Found 1 open order for supplier S009 and product GEAR. 1 matched the reported quantity of 100 units.",
+            "match_status": "matched"
+          }
+        },
+        {
+          "from": "risk",
+          "to": "impact",
+          "payload": {
+            "order_id": "PO-401",
+            "supplier_id": "S009",
+            "source": "purchase_orders"
+          }
+        },
+        {
+          "agent": "impact",
+          "mode": "rules",
+          "input": {
+            "investigation": {
+              "order_id": "PO-401",
+              "supplier_id": "S009",
+              "source": "purchase_orders"
+            },
+            "record": {
+              "order_id": "PO-401",
+              "supplier_id": "S009",
+              "product_id": "GEAR",
+              "ordered_qty": 100,
+              "status": "open",
+              "original_day": 2,
+              "revised_day": null,
+              "expedite_day": null,
+              "expedite_fee": null,
+              "opening_stock": 10,
+              "safety_stock": 5,
+              "daily_demand": 10,
+              "loss_per_unit": 100,
+              "horizon": 10,
+              "other_confirmed_arrivals": {}
+            },
+            "delay_conflict": false
+          },
+          "tool_calls": [
+            {
+              "function": {
+                "name": "request_evidence",
+                "arguments": {
+                  "reason": "Missing or conflicting ETA"
+                }
+              }
+            }
+          ],
+          "tool_result": "Missing or conflicting ETA"
+        },
+        {
+          "from": "impact",
+          "to": "risk",
+          "payload": {
+            "order_id": "PO-401",
+            "request": "Missing or conflicting ETA"
+          }
+        },
+        {
+          "from": "risk",
+          "to": "human",
+          "payload": {
+            "question": "Missing or conflicting ETA",
+            "record": {
+              "order_id": "PO-401",
+              "supplier_id": "S009",
+              "product_id": "GEAR",
+              "ordered_qty": 100,
+              "status": "open",
+              "original_day": 2,
+              "revised_day": null,
+              "expedite_day": null,
+              "expedite_fee": null,
+              "opening_stock": 10,
+              "safety_stock": 5,
+              "daily_demand": 10,
+              "loss_per_unit": 100,
+              "horizon": 10,
+              "other_confirmed_arrivals": {}
+            }
+          }
+        }
+      ],
+      "match": {
+        "supplier_id": "S009",
+        "candidate_order_ids": [
+          "PO-401"
+        ],
+        "reason": "Found 1 open order for supplier S009 and product GEAR. 1 matched the reported quantity of 100 units.",
+        "match_status": "matched"
+      },
+      "investigation": {
+        "order_id": "PO-401",
+        "supplier_id": "S009",
+        "source": "purchase_orders"
+      },
+      "question": "Missing or conflicting ETA"
+    },
+    "pending": []
+  }
+}

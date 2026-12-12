@@ -1,0 +1,192 @@
+{
+  "evaluation": {
+    "case": "eta-disagreement",
+    "split": "held-out",
+    "mode": "single",
+    "passed": true,
+    "status": "escalated",
+    "expected_status": "escalated",
+    "selected": null,
+    "expected_option": null,
+    "seconds": 3.41,
+    "model_calls": 3,
+    "tokens": 1891
+  },
+  "review_source": "scripted test operator",
+  "run": {
+    "state": {
+      "run_id": "f2e1d93c-3399-41a9-a47d-8d88e1071570",
+      "report": "Supplier S007 reports a two-day delay for 100 units of product SEAL.",
+      "mode": "single",
+      "route": "end",
+      "status": "escalated",
+      "trace": [
+        {
+          "agent": "generalist",
+          "model": "qwen3.5:9b",
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are one procurement assistant solving the entire investigation. Use the tool for the current decision, use exact IDs, avoid guessing, and minimize verified total cost. Make one tool call."
+            },
+            {
+              "role": "user",
+              "content": "{\"prior_handoffs\": [], \"current\": {\"report\": \"Supplier S007 reports a two-day delay for 100 units of product SEAL.\"}}"
+            }
+          ],
+          "available_tools": [
+            "lookup_reported_order",
+            "request_report_details"
+          ],
+          "tool_calls": [
+            {
+              "id": "call_ws14dran",
+              "function": {
+                "index": 0,
+                "name": "lookup_reported_order",
+                "arguments": {
+                  "supplier_id": "S007",
+                  "product_id": "SEAL",
+                  "reported_qty": 100
+                }
+              }
+            }
+          ],
+          "seconds": 1.079,
+          "input_tokens": 506,
+          "output_tokens": 62,
+          "tool_result": {
+            "supplier_id": "S007",
+            "candidate_order_ids": [
+              "PO-201"
+            ],
+            "reason": "Found 1 open order for supplier S007 and product SEAL. 1 matched the reported quantity of 100 units.",
+            "match_status": "matched"
+          }
+        },
+        {
+          "from": "risk",
+          "to": "impact",
+          "payload": {
+            "order_id": "PO-201",
+            "supplier_id": "S007",
+            "source": "purchase_orders"
+          }
+        },
+        {
+          "agent": "generalist",
+          "model": "qwen3.5:9b",
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are one procurement assistant solving the entire investigation. Use the tool for the current decision, use exact IDs, avoid guessing, and minimize verified total cost. Make one tool call."
+            },
+            {
+              "role": "user",
+              "content": "{\"prior_handoffs\": [{\"from\": \"risk\", \"to\": \"impact\", \"payload\": {\"order_id\": \"PO-201\", \"supplier_id\": \"S007\", \"source\": \"purchase_orders\"}}], \"current\": {\"investigation\": {\"order_id\": \"PO-201\", \"supplier_id\": \"S007\", \"source\": \"purchase_orders\"}, \"record\": {\"order_id\": \"PO-201\", \"supplier_id\": \"S007\", \"product_id\": \"SEAL\", \"ordered_qty\": 100, \"status\": \"open\", \"original_day\": 3, \"revised_day\": 8, \"expedite_day\": 4, \"expedite_fee\": 350, \"opening_stock\": 90, \"safety_stock\": 15, \"daily_demand\": 10, \"loss_per_unit\": 80, \"horizon\": 10, \"other_confirmed_arrivals\": {}}, \"delay_conflict\": true}}"
+            }
+          ],
+          "available_tools": [
+            "calculate_impact",
+            "request_evidence"
+          ],
+          "tool_calls": [
+            {
+              "id": "call_actwsu9k",
+              "function": {
+                "index": 0,
+                "name": "calculate_impact",
+                "arguments": {}
+              }
+            }
+          ],
+          "seconds": 0.468,
+          "input_tokens": 585,
+          "output_tokens": 16,
+          "validation_error": "A verified, consistent ETA is required. Request evidence."
+        },
+        {
+          "agent": "generalist",
+          "model": "qwen3.5:9b",
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are one procurement assistant solving the entire investigation. Use the tool for the current decision, use exact IDs, avoid guessing, and minimize verified total cost. Make one tool call."
+            },
+            {
+              "role": "user",
+              "content": "{\"original\": {\"prior_handoffs\": [{\"from\": \"risk\", \"to\": \"impact\", \"payload\": {\"order_id\": \"PO-201\", \"supplier_id\": \"S007\", \"source\": \"purchase_orders\"}}], \"current\": {\"investigation\": {\"order_id\": \"PO-201\", \"supplier_id\": \"S007\", \"source\": \"purchase_orders\"}, \"record\": {\"order_id\": \"PO-201\", \"supplier_id\": \"S007\", \"product_id\": \"SEAL\", \"ordered_qty\": 100, \"status\": \"open\", \"original_day\": 3, \"revised_day\": 8, \"expedite_day\": 4, \"expedite_fee\": 350, \"opening_stock\": 90, \"safety_stock\": 15, \"daily_demand\": 10, \"loss_per_unit\": 80, \"horizon\": 10, \"other_confirmed_arrivals\": {}}, \"delay_conflict\": true}}, \"correction\": \"A verified, consistent ETA is required. Request evidence.\"}"
+            }
+          ],
+          "available_tools": [
+            "calculate_impact",
+            "request_evidence"
+          ],
+          "tool_calls": [
+            {
+              "id": "call_w7yxyptu",
+              "function": {
+                "index": 0,
+                "name": "request_evidence",
+                "arguments": {
+                  "reason": "The record for PO-201 shows a delay conflict (true) with an original_day of 3 and revised_day of 8, but the correction explicitly states that a verified, consistent ETA is required. The current data lacks a confirmed arrival date that aligns with operational facts, creating uncertainty in shortage/loss calculations. Escalating for human review to obtain the correct, verified shipment date (ETA) is necessary before proceeding with impact calculation."
+                }
+              }
+            }
+          ],
+          "seconds": 1.86,
+          "input_tokens": 605,
+          "output_tokens": 117,
+          "tool_result": "The record for PO-201 shows a delay conflict (true) with an original_day of 3 and revised_day of 8, but the correction explicitly states that a verified, consistent ETA is required. The current data lacks a confirmed arrival date that aligns with operational facts, creating uncertainty in shortage/loss calculations. Escalating for human review to obtain the correct, verified shipment date (ETA) is necessary before proceeding with impact calculation."
+        },
+        {
+          "from": "impact",
+          "to": "risk",
+          "payload": {
+            "order_id": "PO-201",
+            "request": "The record for PO-201 shows a delay conflict (true) with an original_day of 3 and revised_day of 8, but the correction explicitly states that a verified, consistent ETA is required. The current data lacks a confirmed arrival date that aligns with operational facts, creating uncertainty in shortage/loss calculations. Escalating for human review to obtain the correct, verified shipment date (ETA) is necessary before proceeding with impact calculation."
+          }
+        },
+        {
+          "from": "risk",
+          "to": "human",
+          "payload": {
+            "question": "The record for PO-201 shows a delay conflict (true) with an original_day of 3 and revised_day of 8, but the correction explicitly states that a verified, consistent ETA is required. The current data lacks a confirmed arrival date that aligns with operational facts, creating uncertainty in shortage/loss calculations. Escalating for human review to obtain the correct, verified shipment date (ETA) is necessary before proceeding with impact calculation.",
+            "record": {
+              "order_id": "PO-201",
+              "supplier_id": "S007",
+              "product_id": "SEAL",
+              "ordered_qty": 100,
+              "status": "open",
+              "original_day": 3,
+              "revised_day": 8,
+              "expedite_day": 4,
+              "expedite_fee": 350,
+              "opening_stock": 90,
+              "safety_stock": 15,
+              "daily_demand": 10,
+              "loss_per_unit": 80,
+              "horizon": 10,
+              "other_confirmed_arrivals": {}
+            }
+          }
+        }
+      ],
+      "match": {
+        "supplier_id": "S007",
+        "candidate_order_ids": [
+          "PO-201"
+        ],
+        "reason": "Found 1 open order for supplier S007 and product SEAL. 1 matched the reported quantity of 100 units.",
+        "match_status": "matched"
+      },
+      "investigation": {
+        "order_id": "PO-201",
+        "supplier_id": "S007",
+        "source": "purchase_orders"
+      },
+      "question": "The record for PO-201 shows a delay conflict (true) with an original_day of 3 and revised_day of 8, but the correction explicitly states that a verified, consistent ETA is required. The current data lacks a confirmed arrival date that aligns with operational facts, creating uncertainty in shortage/loss calculations. Escalating for human review to obtain the correct, verified shipment date (ETA) is necessary before proceeding with impact calculation."
+    },
+    "pending": []
+  }
+}

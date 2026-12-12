@@ -1,0 +1,363 @@
+{
+  "evaluation": {
+    "case": "uneconomic",
+    "split": "validation",
+    "mode": "rules",
+    "passed": true,
+    "status": "simulated",
+    "expected_status": "simulated",
+    "selected": "wait",
+    "expected_option": "wait",
+    "seconds": 0.02,
+    "model_calls": 0,
+    "tokens": 0
+  },
+  "review_source": "scripted test operator",
+  "run": {
+    "state": {
+      "run_id": "bf27ca99-a7dd-4311-8267-9af065154894",
+      "report": "Supplier S008 reports a 4-day delay for 100 units of product VALVE.",
+      "mode": "rules",
+      "route": "end",
+      "status": "simulated",
+      "trace": [
+        {
+          "agent": "risk",
+          "mode": "rules",
+          "input": {
+            "report": "Supplier S008 reports a 4-day delay for 100 units of product VALVE."
+          },
+          "tool_calls": [
+            {
+              "function": {
+                "name": "lookup_reported_order",
+                "arguments": {
+                  "supplier_id": "S008",
+                  "product_id": "VALVE",
+                  "reported_qty": 100
+                }
+              }
+            }
+          ],
+          "tool_result": {
+            "supplier_id": "S008",
+            "candidate_order_ids": [
+              "PO-301"
+            ],
+            "reason": "Found 1 open order for supplier S008 and product VALVE. 1 matched the reported quantity of 100 units.",
+            "match_status": "matched"
+          }
+        },
+        {
+          "from": "risk",
+          "to": "impact",
+          "payload": {
+            "order_id": "PO-301",
+            "supplier_id": "S008",
+            "source": "purchase_orders"
+          }
+        },
+        {
+          "agent": "impact",
+          "mode": "rules",
+          "input": {
+            "investigation": {
+              "order_id": "PO-301",
+              "supplier_id": "S008",
+              "source": "purchase_orders"
+            },
+            "record": {
+              "order_id": "PO-301",
+              "supplier_id": "S008",
+              "product_id": "VALVE",
+              "ordered_qty": 100,
+              "status": "open",
+              "original_day": 2,
+              "revised_day": 6,
+              "expedite_day": 3,
+              "expedite_fee": 8000,
+              "opening_stock": 20,
+              "safety_stock": 5,
+              "daily_demand": 10,
+              "loss_per_unit": 100,
+              "horizon": 10,
+              "other_confirmed_arrivals": {}
+            },
+            "delay_conflict": false
+          },
+          "tool_calls": [
+            {
+              "function": {
+                "name": "calculate_impact",
+                "arguments": {}
+              }
+            }
+          ],
+          "tool_result": {
+            "message": {
+              "order_id": "PO-301",
+              "baseline_unmet_units": 0,
+              "delayed_unmet_units": 30,
+              "additional_unmet_units": 30,
+              "additional_loss_inr": 3000,
+              "revised_day": 6,
+              "first_safety_breach": 2,
+              "stockout_days": 3,
+              "coverage_days": 2.0
+            },
+            "daily": [
+              {
+                "day": 1,
+                "opening_stock": 20,
+                "arrivals": 0,
+                "demand": 10,
+                "fulfilled": 10,
+                "unmet": 0,
+                "closing_stock": 10
+              },
+              {
+                "day": 2,
+                "opening_stock": 10,
+                "arrivals": 0,
+                "demand": 10,
+                "fulfilled": 10,
+                "unmet": 0,
+                "closing_stock": 0
+              },
+              {
+                "day": 3,
+                "opening_stock": 0,
+                "arrivals": 0,
+                "demand": 10,
+                "fulfilled": 0,
+                "unmet": 10,
+                "closing_stock": 0
+              },
+              {
+                "day": 4,
+                "opening_stock": 0,
+                "arrivals": 0,
+                "demand": 10,
+                "fulfilled": 0,
+                "unmet": 10,
+                "closing_stock": 0
+              },
+              {
+                "day": 5,
+                "opening_stock": 0,
+                "arrivals": 0,
+                "demand": 10,
+                "fulfilled": 0,
+                "unmet": 10,
+                "closing_stock": 0
+              },
+              {
+                "day": 6,
+                "opening_stock": 0,
+                "arrivals": 100,
+                "demand": 10,
+                "fulfilled": 10,
+                "unmet": 0,
+                "closing_stock": 90
+              },
+              {
+                "day": 7,
+                "opening_stock": 90,
+                "arrivals": 0,
+                "demand": 10,
+                "fulfilled": 10,
+                "unmet": 0,
+                "closing_stock": 80
+              },
+              {
+                "day": 8,
+                "opening_stock": 80,
+                "arrivals": 0,
+                "demand": 10,
+                "fulfilled": 10,
+                "unmet": 0,
+                "closing_stock": 70
+              },
+              {
+                "day": 9,
+                "opening_stock": 70,
+                "arrivals": 0,
+                "demand": 10,
+                "fulfilled": 10,
+                "unmet": 0,
+                "closing_stock": 60
+              },
+              {
+                "day": 10,
+                "opening_stock": 60,
+                "arrivals": 0,
+                "demand": 10,
+                "fulfilled": 10,
+                "unmet": 0,
+                "closing_stock": 50
+              }
+            ]
+          }
+        },
+        {
+          "from": "impact",
+          "to": "planner",
+          "payload": {
+            "order_id": "PO-301",
+            "baseline_unmet_units": 0,
+            "delayed_unmet_units": 30,
+            "additional_unmet_units": 30,
+            "additional_loss_inr": 3000,
+            "revised_day": 6,
+            "first_safety_breach": 2,
+            "stockout_days": 3,
+            "coverage_days": 2.0
+          }
+        },
+        {
+          "agent": "planner",
+          "mode": "rules",
+          "input": {
+            "impact": {
+              "order_id": "PO-301",
+              "baseline_unmet_units": 0,
+              "delayed_unmet_units": 30,
+              "additional_unmet_units": 30,
+              "additional_loss_inr": 3000,
+              "revised_day": 6,
+              "first_safety_breach": 2,
+              "stockout_days": 3,
+              "coverage_days": 2.0
+            },
+            "options": [
+              {
+                "option_id": "wait",
+                "arrivals": {
+                  "6": 100
+                },
+                "unmet_units": 30,
+                "shortage_loss_inr": 3000,
+                "incremental_cost_inr": 0,
+                "total_cost_inr": 3000,
+                "net_benefit_inr": 0
+              },
+              {
+                "option_id": "expedite",
+                "arrivals": {
+                  "3": 100
+                },
+                "unmet_units": 0,
+                "shortage_loss_inr": 0,
+                "incremental_cost_inr": 8000,
+                "total_cost_inr": 8000,
+                "net_benefit_inr": -5000
+              }
+            ]
+          },
+          "tool_calls": [
+            {
+              "function": {
+                "name": "recommend_option",
+                "arguments": {
+                  "option_id": "wait"
+                }
+              }
+            }
+          ],
+          "tool_result": {
+            "order_id": "PO-301",
+            "option_id": "wait",
+            "residual_unmet_units": 30,
+            "incremental_cost_inr": 0,
+            "total_cost_inr": 3000,
+            "net_benefit_inr": 0
+          }
+        },
+        {
+          "from": "planner",
+          "to": "human",
+          "payload": {
+            "order_id": "PO-301",
+            "option_id": "wait",
+            "residual_unmet_units": 30,
+            "incremental_cost_inr": 0,
+            "total_cost_inr": 3000,
+            "net_benefit_inr": 0
+          }
+        },
+        {
+          "from": "human",
+          "to": "execution",
+          "payload": {
+            "action": "approve"
+          }
+        },
+        {
+          "from": "execution",
+          "to": "end",
+          "payload": {
+            "simulated": "wait"
+          }
+        }
+      ],
+      "match": {
+        "supplier_id": "S008",
+        "candidate_order_ids": [
+          "PO-301"
+        ],
+        "reason": "Found 1 open order for supplier S008 and product VALVE. 1 matched the reported quantity of 100 units.",
+        "match_status": "matched"
+      },
+      "investigation": {
+        "order_id": "PO-301",
+        "supplier_id": "S008",
+        "source": "purchase_orders"
+      },
+      "assessment": {
+        "order_id": "PO-301",
+        "baseline_unmet_units": 0,
+        "delayed_unmet_units": 30,
+        "additional_unmet_units": 30,
+        "additional_loss_inr": 3000,
+        "revised_day": 6,
+        "first_safety_breach": 2,
+        "stockout_days": 3,
+        "coverage_days": 2.0
+      },
+      "options": [
+        {
+          "option_id": "wait",
+          "arrivals": {
+            "6": 100
+          },
+          "unmet_units": 30,
+          "shortage_loss_inr": 3000,
+          "incremental_cost_inr": 0,
+          "total_cost_inr": 3000,
+          "net_benefit_inr": 0
+        },
+        {
+          "option_id": "expedite",
+          "arrivals": {
+            "3": 100
+          },
+          "unmet_units": 0,
+          "shortage_loss_inr": 0,
+          "incremental_cost_inr": 8000,
+          "total_cost_inr": 8000,
+          "net_benefit_inr": -5000
+        }
+      ],
+      "plan": {
+        "order_id": "PO-301",
+        "option_id": "wait",
+        "residual_unmet_units": 30,
+        "incremental_cost_inr": 0,
+        "total_cost_inr": 3000,
+        "net_benefit_inr": 0
+      },
+      "selected": "wait"
+    },
+    "pending": []
+  }
+}

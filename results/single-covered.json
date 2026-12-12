@@ -1,0 +1,391 @@
+{
+  "evaluation": {
+    "case": "covered",
+    "split": "validation",
+    "mode": "single",
+    "passed": true,
+    "status": "simulated",
+    "expected_status": "simulated",
+    "selected": "wait",
+    "expected_option": "wait",
+    "seconds": 2.24,
+    "model_calls": 3,
+    "tokens": 2210
+  },
+  "review_source": "scripted test operator",
+  "run": {
+    "state": {
+      "run_id": "b03efefb-0706-47bf-a1ef-88c0af770946",
+      "report": "Supplier S007 reports a 5-day delay for 100 units of product SEAL.",
+      "mode": "single",
+      "route": "end",
+      "status": "simulated",
+      "trace": [
+        {
+          "agent": "generalist",
+          "model": "qwen3.5:9b",
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are one procurement assistant solving the entire investigation. Use the tool for the current decision, use exact IDs, avoid guessing, and minimize verified total cost. Make one tool call."
+            },
+            {
+              "role": "user",
+              "content": "{\"prior_handoffs\": [], \"current\": {\"report\": \"Supplier S007 reports a 5-day delay for 100 units of product SEAL.\"}}"
+            }
+          ],
+          "available_tools": [
+            "lookup_reported_order",
+            "request_report_details"
+          ],
+          "tool_calls": [
+            {
+              "id": "call_swgywsub",
+              "function": {
+                "index": 0,
+                "name": "lookup_reported_order",
+                "arguments": {
+                  "supplier_id": "S007",
+                  "product_id": "SEAL",
+                  "reported_qty": 100
+                }
+              }
+            }
+          ],
+          "seconds": 1.047,
+          "input_tokens": 507,
+          "output_tokens": 62,
+          "tool_result": {
+            "supplier_id": "S007",
+            "candidate_order_ids": [
+              "PO-201"
+            ],
+            "reason": "Found 1 open order for supplier S007 and product SEAL. 1 matched the reported quantity of 100 units.",
+            "match_status": "matched"
+          }
+        },
+        {
+          "from": "risk",
+          "to": "impact",
+          "payload": {
+            "order_id": "PO-201",
+            "supplier_id": "S007",
+            "source": "purchase_orders"
+          }
+        },
+        {
+          "agent": "generalist",
+          "model": "qwen3.5:9b",
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are one procurement assistant solving the entire investigation. Use the tool for the current decision, use exact IDs, avoid guessing, and minimize verified total cost. Make one tool call."
+            },
+            {
+              "role": "user",
+              "content": "{\"prior_handoffs\": [{\"from\": \"risk\", \"to\": \"impact\", \"payload\": {\"order_id\": \"PO-201\", \"supplier_id\": \"S007\", \"source\": \"purchase_orders\"}}], \"current\": {\"investigation\": {\"order_id\": \"PO-201\", \"supplier_id\": \"S007\", \"source\": \"purchase_orders\"}, \"record\": {\"order_id\": \"PO-201\", \"supplier_id\": \"S007\", \"product_id\": \"SEAL\", \"ordered_qty\": 100, \"status\": \"open\", \"original_day\": 3, \"revised_day\": 8, \"expedite_day\": 4, \"expedite_fee\": 350, \"opening_stock\": 90, \"safety_stock\": 15, \"daily_demand\": 10, \"loss_per_unit\": 80, \"horizon\": 10, \"other_confirmed_arrivals\": {}}, \"delay_conflict\": false}}"
+            }
+          ],
+          "available_tools": [
+            "calculate_impact",
+            "request_evidence"
+          ],
+          "tool_calls": [
+            {
+              "id": "call_9mg6bno2",
+              "function": {
+                "index": 0,
+                "name": "calculate_impact",
+                "arguments": {}
+              }
+            }
+          ],
+          "seconds": 0.469,
+          "input_tokens": 585,
+          "output_tokens": 16,
+          "tool_result": {
+            "message": {
+              "order_id": "PO-201",
+              "baseline_unmet_units": 0,
+              "delayed_unmet_units": 0,
+              "additional_unmet_units": 0,
+              "additional_loss_inr": 0,
+              "revised_day": 8,
+              "first_safety_breach": null,
+              "stockout_days": 0,
+              "coverage_days": 9.0
+            },
+            "daily": [
+              {
+                "day": 1,
+                "opening_stock": 90,
+                "arrivals": 0,
+                "demand": 10,
+                "fulfilled": 10,
+                "unmet": 0,
+                "closing_stock": 80
+              },
+              {
+                "day": 2,
+                "opening_stock": 80,
+                "arrivals": 0,
+                "demand": 10,
+                "fulfilled": 10,
+                "unmet": 0,
+                "closing_stock": 70
+              },
+              {
+                "day": 3,
+                "opening_stock": 70,
+                "arrivals": 0,
+                "demand": 10,
+                "fulfilled": 10,
+                "unmet": 0,
+                "closing_stock": 60
+              },
+              {
+                "day": 4,
+                "opening_stock": 60,
+                "arrivals": 0,
+                "demand": 10,
+                "fulfilled": 10,
+                "unmet": 0,
+                "closing_stock": 50
+              },
+              {
+                "day": 5,
+                "opening_stock": 50,
+                "arrivals": 0,
+                "demand": 10,
+                "fulfilled": 10,
+                "unmet": 0,
+                "closing_stock": 40
+              },
+              {
+                "day": 6,
+                "opening_stock": 40,
+                "arrivals": 0,
+                "demand": 10,
+                "fulfilled": 10,
+                "unmet": 0,
+                "closing_stock": 30
+              },
+              {
+                "day": 7,
+                "opening_stock": 30,
+                "arrivals": 0,
+                "demand": 10,
+                "fulfilled": 10,
+                "unmet": 0,
+                "closing_stock": 20
+              },
+              {
+                "day": 8,
+                "opening_stock": 20,
+                "arrivals": 100,
+                "demand": 10,
+                "fulfilled": 10,
+                "unmet": 0,
+                "closing_stock": 110
+              },
+              {
+                "day": 9,
+                "opening_stock": 110,
+                "arrivals": 0,
+                "demand": 10,
+                "fulfilled": 10,
+                "unmet": 0,
+                "closing_stock": 100
+              },
+              {
+                "day": 10,
+                "opening_stock": 100,
+                "arrivals": 0,
+                "demand": 10,
+                "fulfilled": 10,
+                "unmet": 0,
+                "closing_stock": 90
+              }
+            ]
+          }
+        },
+        {
+          "from": "impact",
+          "to": "planner",
+          "payload": {
+            "order_id": "PO-201",
+            "baseline_unmet_units": 0,
+            "delayed_unmet_units": 0,
+            "additional_unmet_units": 0,
+            "additional_loss_inr": 0,
+            "revised_day": 8,
+            "first_safety_breach": null,
+            "stockout_days": 0,
+            "coverage_days": 9.0
+          }
+        },
+        {
+          "agent": "generalist",
+          "model": "qwen3.5:9b",
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are one procurement assistant solving the entire investigation. Use the tool for the current decision, use exact IDs, avoid guessing, and minimize verified total cost. Make one tool call."
+            },
+            {
+              "role": "user",
+              "content": "{\"prior_handoffs\": [{\"from\": \"risk\", \"to\": \"impact\", \"payload\": {\"order_id\": \"PO-201\", \"supplier_id\": \"S007\", \"source\": \"purchase_orders\"}}, {\"from\": \"impact\", \"to\": \"planner\", \"payload\": {\"order_id\": \"PO-201\", \"baseline_unmet_units\": 0, \"delayed_unmet_units\": 0, \"additional_unmet_units\": 0, \"additional_loss_inr\": 0, \"revised_day\": 8, \"first_safety_breach\": null, \"stockout_days\": 0, \"coverage_days\": 9.0}}], \"current\": {\"impact\": {\"order_id\": \"PO-201\", \"baseline_unmet_units\": 0, \"delayed_unmet_units\": 0, \"additional_unmet_units\": 0, \"additional_loss_inr\": 0, \"revised_day\": 8, \"first_safety_breach\": null, \"stockout_days\": 0, \"coverage_days\": 9.0}, \"options\": [{\"option_id\": \"wait\", \"arrivals\": {\"8\": 100}, \"unmet_units\": 0, \"shortage_loss_inr\": 0, \"incremental_cost_inr\": 0, \"total_cost_inr\": 0, \"net_benefit_inr\": 0}, {\"option_id\": \"buy-ALT-C-10\", \"arrivals\": {\"8\": 100, \"4\": 10}, \"unmet_units\": 0, \"shortage_loss_inr\": 0, \"incremental_cost_inr\": 270, \"total_cost_inr\": 270, \"net_benefit_inr\": -270}, {\"option_id\": \"expedite\", \"arrivals\": {\"4\": 100}, \"unmet_units\": 0, \"shortage_loss_inr\": 0, \"incremental_cost_inr\": 350, \"total_cost_inr\": 350, \"net_benefit_inr\": -350}, {\"option_id\": \"buy-ALT-C-20\", \"arrivals\": {\"8\": 100, \"4\": 20}, \"unmet_units\": 0, \"shortage_loss_inr\": 0, \"incremental_cost_inr\": 390, \"total_cost_inr\": 390, \"net_benefit_inr\": -390}, {\"option_id\": \"buy-ALT-C-30\", \"arrivals\": {\"8\": 100, \"4\": 30}, \"unmet_units\": 0, \"shortage_loss_inr\": 0, \"incremental_cost_inr\": 510, \"total_cost_inr\": 510, \"net_benefit_inr\": -510}]}}"
+            }
+          ],
+          "available_tools": [
+            "recommend_option",
+            "request_evidence"
+          ],
+          "tool_calls": [
+            {
+              "id": "call_ets4s17w",
+              "function": {
+                "index": 0,
+                "name": "recommend_option",
+                "arguments": {
+                  "option_id": "wait"
+                }
+              }
+            }
+          ],
+          "seconds": 0.672,
+          "input_tokens": 1012,
+          "output_tokens": 28,
+          "tool_result": {
+            "order_id": "PO-201",
+            "option_id": "wait",
+            "residual_unmet_units": 0,
+            "incremental_cost_inr": 0,
+            "total_cost_inr": 0,
+            "net_benefit_inr": 0
+          }
+        },
+        {
+          "from": "planner",
+          "to": "human",
+          "payload": {
+            "order_id": "PO-201",
+            "option_id": "wait",
+            "residual_unmet_units": 0,
+            "incremental_cost_inr": 0,
+            "total_cost_inr": 0,
+            "net_benefit_inr": 0
+          }
+        },
+        {
+          "from": "human",
+          "to": "execution",
+          "payload": {
+            "action": "approve"
+          }
+        },
+        {
+          "from": "execution",
+          "to": "end",
+          "payload": {
+            "simulated": "wait"
+          }
+        }
+      ],
+      "match": {
+        "supplier_id": "S007",
+        "candidate_order_ids": [
+          "PO-201"
+        ],
+        "reason": "Found 1 open order for supplier S007 and product SEAL. 1 matched the reported quantity of 100 units.",
+        "match_status": "matched"
+      },
+      "investigation": {
+        "order_id": "PO-201",
+        "supplier_id": "S007",
+        "source": "purchase_orders"
+      },
+      "assessment": {
+        "order_id": "PO-201",
+        "baseline_unmet_units": 0,
+        "delayed_unmet_units": 0,
+        "additional_unmet_units": 0,
+        "additional_loss_inr": 0,
+        "revised_day": 8,
+        "first_safety_breach": null,
+        "stockout_days": 0,
+        "coverage_days": 9.0
+      },
+      "options": [
+        {
+          "option_id": "wait",
+          "arrivals": {
+            "8": 100
+          },
+          "unmet_units": 0,
+          "shortage_loss_inr": 0,
+          "incremental_cost_inr": 0,
+          "total_cost_inr": 0,
+          "net_benefit_inr": 0
+        },
+        {
+          "option_id": "buy-ALT-C-10",
+          "arrivals": {
+            "8": 100,
+            "4": 10
+          },
+          "unmet_units": 0,
+          "shortage_loss_inr": 0,
+          "incremental_cost_inr": 270,
+          "total_cost_inr": 270,
+          "net_benefit_inr": -270
+        },
+        {
+          "option_id": "expedite",
+          "arrivals": {
+            "4": 100
+          },
+          "unmet_units": 0,
+          "shortage_loss_inr": 0,
+          "incremental_cost_inr": 350,
+          "total_cost_inr": 350,
+          "net_benefit_inr": -350
+        },
+        {
+          "option_id": "buy-ALT-C-20",
+          "arrivals": {
+            "8": 100,
+            "4": 20
+          },
+          "unmet_units": 0,
+          "shortage_loss_inr": 0,
+          "incremental_cost_inr": 390,
+          "total_cost_inr": 390,
+          "net_benefit_inr": -390
+        },
+        {
+          "option_id": "buy-ALT-C-30",
+          "arrivals": {
+            "8": 100,
+            "4": 30
+          },
+          "unmet_units": 0,
+          "shortage_loss_inr": 0,
+          "incremental_cost_inr": 510,
+          "total_cost_inr": 510,
+          "net_benefit_inr": -510
+        }
+      ],
+      "plan": {
+        "order_id": "PO-201",
+        "option_id": "wait",
+        "residual_unmet_units": 0,
+        "incremental_cost_inr": 0,
+        "total_cost_inr": 0,
+        "net_benefit_inr": 0
+      },
+      "selected": "wait"
+    },
+    "pending": []
+  }
+}

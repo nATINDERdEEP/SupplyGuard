@@ -41,3 +41,22 @@ class Review(Contract):
 
 class Clarification(Contract):
     answer: str = Field(min_length=1, max_length=2000)
+
+
+def validated_reply(candidates, response):
+    answer = Clarification.model_validate(response).answer.strip()
+    if not answer:
+        raise ValueError("A clarification answer is required")
+    if candidates and answer not in candidates:
+        raise ValueError("Select one of the displayed purchase orders")
+    return answer
+
+
+def validated_review(options, response):
+    decision = Review.model_validate(response)
+    if decision.action == "override":
+        if decision.option_id not in [o["option_id"] for o in options]:
+            raise ValueError("Override must identify a displayed feasible option")
+    elif decision.option_id is not None:
+        raise ValueError("Only an override accepts an option ID")
+    return decision

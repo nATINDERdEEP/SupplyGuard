@@ -1,0 +1,75 @@
+{
+  "evaluation": {
+    "case": "override-wait",
+    "split": "held-out",
+    "mode": "single",
+    "passed": false,
+    "status": "needs_clarification",
+    "expected_status": "simulated",
+    "selected": null,
+    "expected_option": "wait",
+    "seconds": 0.61,
+    "model_calls": 1,
+    "tokens": 537
+  },
+  "review_source": "scripted test operator",
+  "run": {
+    "state": {
+      "run_id": "4858002e-807e-4057-9229-eecc96436c77",
+      "report": "S004: a 7-day delay affects 2,000 units of product BEARING.",
+      "mode": "single",
+      "route": "clarify",
+      "status": "needs_clarification",
+      "trace": [
+        {
+          "agent": "generalist",
+          "model": "qwen3.5:9b",
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are one procurement assistant solving the entire investigation. Use the tool for the current decision, use exact IDs, avoid guessing, and minimize verified total cost. Make one tool call."
+            },
+            {
+              "role": "user",
+              "content": "{\"prior_handoffs\": [], \"current\": {\"report\": \"S004: a 7-day delay affects 2,000 units of product BEARING.\"}}"
+            }
+          ],
+          "available_tools": [
+            "lookup_reported_order",
+            "request_report_details"
+          ],
+          "tool_calls": [
+            {
+              "id": "call_54y05ujv",
+              "function": {
+                "index": 0,
+                "name": "request_report_details",
+                "arguments": {
+                  "missing_field": "both"
+                }
+              }
+            }
+          ],
+          "seconds": 0.579,
+          "input_tokens": 509,
+          "output_tokens": 28,
+          "tool_result": "Please supply the supplier and product IDs from the delay notice."
+        },
+        {
+          "from": "risk",
+          "to": "human",
+          "payload": "Please supply the supplier and product IDs from the delay notice."
+        }
+      ],
+      "match": {},
+      "question": "Please supply the supplier and product IDs from the delay notice."
+    },
+    "pending": [
+      {
+        "kind": "clarification",
+        "question": "Please supply the supplier and product IDs from the delay notice.",
+        "candidates": []
+      }
+    ]
+  }
+}
