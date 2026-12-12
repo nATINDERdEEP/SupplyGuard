@@ -4,6 +4,7 @@ from contextlib import closing, contextmanager
 import json
 from pathlib import Path
 import sqlite3
+import sys
 import uuid
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.types import Command
@@ -59,7 +60,10 @@ def resume(graph, run_id, decision):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Run the offline demo with: python %(prog)s start --mode rules",
+    )
     parser.add_argument("--workspace",default=".runtime",help="Local databases and durable checkpoints")
     sub = parser.add_subparsers(dest="command",required=True)
     new = sub.add_parser("start")
@@ -70,7 +74,7 @@ def main():
         p.add_argument("run_id")
         if name in ["reply","override"]:
             p.add_argument("value")
-    args = parser.parse_args()
+    args = parser.parse_args(sys.argv[1:] or ["--help"])
     with session(args.workspace) as (graph,_):
         if args.command=="start":
             run_id = start(graph,args.report,args.mode)
