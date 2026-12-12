@@ -1,6 +1,15 @@
+from typing import Literal
+
 from langchain.tools import tool
 
 from order_tools import match_reported_order
+
+
+@tool
+def request_report_details(missing_field: Literal["supplier_id", "product_id", "both"]) -> str:
+    """Ask for a required identifier absent from the disruption report. Quantity is optional."""
+    fields = {"supplier_id": "supplier ID", "product_id": "product ID", "both": "supplier and product IDs"}
+    return f"Please supply the {fields[missing_field]} from the delay notice."
 
 
 def build_order_lookup_tool(conn):

@@ -51,6 +51,7 @@ def assess_delay_impact(
     original_day: int,
     revised_day: int,
     loss_per_unmet_unit_inr: int,
+    other_arrivals: dict[int, int] | None = None,
 ) -> dict[str, int]:
     """
     Assess the financial impact of a delayed shipment on inventory levels.
@@ -68,11 +69,13 @@ def assess_delay_impact(
             unmet units and loss in INR attributable to the delay.
     """
     # Simulate inventory with the original shipment day
-    arrivals_original = {original_day: shipment_qty}
+    arrivals_original = dict(other_arrivals or {})
+    arrivals_original[original_day] = arrivals_original.get(original_day, 0) + shipment_qty
     inventory_original = simulate_inventory(opening_stock, daily_demand, arrivals_original)
 
     # Simulate inventory with the revised shipment day
-    arrivals_revised = {revised_day: shipment_qty}
+    arrivals_revised = dict(other_arrivals or {})
+    arrivals_revised[revised_day] = arrivals_revised.get(revised_day, 0) + shipment_qty
     inventory_revised = simulate_inventory(opening_stock, daily_demand, arrivals_revised)
 
     baseline_unmet_units = sum(day["unmet"] for day in inventory_original)
